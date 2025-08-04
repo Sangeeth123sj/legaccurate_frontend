@@ -1,0 +1,32 @@
+{
+  "name": "auralis-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@pinia/nuxt": "^0.11.1",
+    "axios": "^1.8.1",
+    "nuxt": "^3.15.4",
+    "nuxt-sweetalert2": "^1.0.0",
+    "vue": "latest",
+    "vue-qr": "^4.0.9",
+    "vue-qrcode-reader": "^5.7.1",
+    "vue-router": "latest"
+  },
+  "devDependencies": {
+    "@nuxtjs/tailwindcss": "^6.13.1",
+    "@tailwindcss/forms": "^0.5.10",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17"
+  },
+  "description": "Auralis – AI Platform",
+  "author": "SixtySix Technologies",
+  "license": "MIT"
+}
