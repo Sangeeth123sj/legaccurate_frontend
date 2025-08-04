@@ -1,216 +1,104 @@
 <template>
-  <div class="min-h-screen bg-emerald-50">
-    <!-- Hero Section -->
-    <div class="bg-emerald-600">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <div class="text-center">
-          <h1 class="text-4xl sm:text-5xl font-bold text-white mb-6">
-            💳 Get Paid Faster. Reconcile Smarter.
-          </h1>
-          <p class="text-xl text-emerald-100 mb-8 max-w-2xl mx-auto">
-            Integrate PayTrace with Zoho Books to streamline card payments and automate accounting. Built for modern small businesses and accountants.
-          </p>
-          <div class="flex justify-center space-x-4">
-            <NuxtLink
-              to="/signup"
-              class="bg-white text-emerald-600 px-6 py-3 rounded-lg font-medium hover:bg-emerald-50 transition-colors"
-            >
-              Sign Up Now
-            </NuxtLink>
-            <NuxtLink
-              to="/login"
-              class="bg-emerald-500 text-white px-6 py-3 rounded-lg font-medium hover:bg-emerald-700 transition-colors"
-            >
-              Login
-            </NuxtLink>
+  <div class="bg-gray-50 text-gray-800 font-sans">
+    <!-- Header Bar -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+        <span class="text-2xl font-bold text-indigo-600">Auralis</span>
+        <nav class="space-x-6">
+          <a href="#hero" class="text-gray-600 hover:text-indigo-500 font-medium transition duration-300">Home</a>
+          <a href="#features" class="text-gray-600 hover:text-indigo-500 font-medium transition duration-300">Features</a>
+          <a href="#about" class="text-gray-600 hover:text-indigo-500 font-medium transition duration-300">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="hero" class="min-h-screen flex flex-col justify-center items-center text-center px-4 bg-white animate-fade-in">
+      <h1 class="text-5xl font-bold mb-4 text-indigo-600">Auralis</h1>
+      <p class="text-xl mb-6 max-w-xl delay-100">
+        The intelligent AI agent that speaks, listens, and acts — in real time.
+      </p>
+      <a
+        href="tel:+16203902453"
+        class="bg-gradient-to-r from-indigo-500 to-purple-500 text-white px-6 py-3 rounded-full text-lg shadow-lg hover:scale-105 transition-transform duration-300"
+      >
+        📞 Call the AI Agent: +1 (620) 390-2453
+      </a>
+      <p class="mt-4 text-gray-500 text-sm delay-200">Try our voice bot live with a single call.</p>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="bg-gray-100 py-20 px-6 animate-fade-in delay-300">
+      <div class="max-w-6xl mx-auto text-center">
+        <h2 class="text-3xl font-semibold mb-12 text-teal-600">What Auralis Can Do</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition duration-300 ease-in-out">
+            <h3 class="text-xl font-bold mb-2 text-purple-600">Speak & Listen</h3>
+            <p>Natural voice conversations with barge-in support and human-like response speed.</p>
+          </div>
+          <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition duration-300 ease-in-out">
+            <h3 class="text-xl font-bold mb-2 text-purple-600">Understand & Act</h3>
+            <p>Use your own logic or integrations to power custom actions based on voice input.</p>
+          </div>
+          <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition duration-300 ease-in-out">
+            <h3 class="text-xl font-bold mb-2 text-purple-600">Expand Easily</h3>
+            <p>Coming soon: AI video avatars, smart workflows, and chatbot flows in one platform.</p>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Features Section -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <h2 class="text-3xl font-bold text-emerald-800 text-center mb-12">
-        How It Works
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="bg-white p-6 rounded-2xl shadow-lg text-center">
-          <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <span class="text-2xl">💪</span>
-          </div>
-          <h3 class="text-xl font-semibold text-emerald-800 mb-3">
-            Connect Your PayTrace Account
-          </h3>
-          <p class="text-emerald-600">
-            Securely link your PayTrace credentials with TraceBooks and start accepting card payments with ease.
-          </p>
-        </div>
-
-        <div class="bg-white p-6 rounded-2xl shadow-lg text-center">
-          <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <span class="text-2xl">🥙</span>
-          </div>
-          <h3 class="text-xl font-semibold text-emerald-800 mb-3">
-            Sync with Zoho Books
-          </h3>
-          <p class="text-emerald-600">
-            Automatically match PayTrace transactions with invoices and customers inside Zoho Books.
-          </p>
-        </div>
-
-        <div class="bg-white p-6 rounded-2xl shadow-lg text-center">
-          <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <span class="text-2xl">💰</span>
-          </div>
-          <h3 class="text-xl font-semibold text-emerald-800 mb-3">
-            Enjoy Smart Reconciliation
-          </h3>
-          <p class="text-emerald-600">
-            Get accurate, real-time transaction mapping and reporting without manual entry.
-          </p>
-        </div>
+    <!-- About -->
+    <section id="about" class="py-20 px-6 bg-white animate-fade-in delay-400">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-2xl font-semibold mb-4 text-indigo-500">Why Auralis?</h2>
+        <p class="text-lg text-gray-700">
+          The name <span class="text-indigo-700 font-bold">Auralis</span> stems from "Aura" — the essence of presence,
+          and "Neural" — the intelligence behind it. We bring together voice, cognition, and automation to help your
+          business connect with people in truly human ways.
+        </p>
       </div>
-    </div>
-
-    <!-- New Hero Section  -->
-    <div class="bg-emerald-100">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-        <div class="text-center">
-           <h2 class="text-3xl font-bold text-emerald-800 text-center mb-12">
-            Our Trusted Integrations
-          </h2>
-          <h2 class="text-4xl sm:text-4xl font-semibold text-emerald-800 mb-6">
-            💸 Stop Losing Money on Payment Fees
-          </h2>
-          <p class="text-xl text-emerald-600 mb-10 max-w-2xl mx-auto">
-            TraceBooks helps you legally pass card fees to customers and reconcile payments automatically in Zoho Books.<br>
-            No more eating the surcharge. Maximize your revenue.
-          </p>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-10">
-          <div class="bg-white p-6 rounded-2xl shadow text-center">
-            <div class="w-12 h-12 bg-emerald-200 rounded-full flex items-center justify-center mx-auto mb-4">
-              <span class="text-2xl">🔗</span>
-            </div>
-            <h3 class="text-lg font-semibold text-emerald-800 mb-2">Connect PayTrace & Zoho Books</h3>
-            <p class="text-emerald-700 text-base">Link your PayTrace account and Zoho Books in seconds. We handle the token management and setup.</p>
-          </div>
-          <div class="bg-white p-6 rounded-2xl shadow text-center">
-            <div class="w-12 h-12 bg-emerald-200 rounded-full flex items-center justify-center mx-auto mb-4">
-              <span class="text-2xl">💳</span>
-            </div>
-            <h3 class="text-lg font-semibold text-emerald-800 mb-2">Enable Surcharging with InterPayments</h3>
-            <p class="text-emerald-700 text-base">Pass credit card fees to customers automatically — 100% compliant and zero cost to you.</p>
-          </div>
-          <div class="bg-white p-6 rounded-2xl shadow text-center">
-            <div class="w-12 h-12 bg-emerald-200 rounded-full flex items-center justify-center mx-auto mb-4">
-              <span class="text-2xl">🤖</span>
-            </div>
-            <h3 class="text-lg font-semibold text-emerald-800 mb-2">Automate Reconciliation</h3>
-            <p class="text-emerald-700 text-base">Every transaction is matched to the right invoice in Zoho Books. No manual accounting.</p>
-          </div>
-        </div>
-        <div class="text-center">
-          <div class="flex justify-center space-x-4">
-            <NuxtLink
-              to="/signup"
-              class="bg-white text-emerald-700 px-6 py-3 rounded-lg font-medium hover:bg-emerald-50 transition-colors"
-            >
-              Start Saving
-            </NuxtLink>
-            <NuxtLink
-              to="/login"
-              class="bg-emerald-500 text-white px-6 py-3 rounded-lg font-medium hover:bg-emerald-900 transition-colors"
-            >
-              Login
-            </NuxtLink>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Our Trusted Integrations Section -->
-    <div class="bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <h2 class="text-3xl font-bold text-emerald-800 text-center mb-12">
-          Our Integration Partners 
-        </h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          <div class="bg-emerald-50 p-6 rounded-2xl text-center">
-            <h3 class="text-xl font-semibold text-emerald-800 mb-2">
-              Zoho Books – Accounting Simplified
-            </h3>
-            <p class="text-emerald-600 mb-4">
-              Automatically tracks and records surcharged payments without lifting a finger.
-            </p>
-          </div>
-
-          <div class="bg-emerald-50 p-6 rounded-2xl text-center">
-            <h3 class="text-xl font-semibold text-emerald-800 mb-2">
-              PayTrace – Secure & Flexible Payments
-            </h3>
-            <p class="text-emerald-600 mb-4">
-              Enjoy low processing rates and seamless integration with our surcharge automation.
-            </p>
-          </div>
-
-          <div class="bg-emerald-50 p-6 rounded-2xl text-center">
-            <h3 class="text-xl font-semibold text-emerald-800 mb-2">
-              InterPayments – Zero Cost Processing
-            </h3>
-            <p class="text-emerald-600 mb-4">
-              Legally shift credit card fees to customers and stay compliant in all 50 states.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
+    </section>
 
     <!-- Footer -->
-    <footer class="bg-emerald-800 text-emerald-100">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div>
-            <h3 class="text-lg font-semibold mb-4">Contact Us</h3>
-            <p class="mb-2">123 Merchant Street</p>
-            <p class="mb-2">Phone: (123) 456-7890</p>
-            <p>Email: hello@tracebooks.app</p>
-          </div>
-          <div>
-            <h3 class="text-lg font-semibold mb-4">Support Hours</h3>
-            <p class="mb-2">Monday – Friday</p>
-            <p>9:00 AM – 6:00 PM</p>
-          </div>
-          <div>
-            <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
-            <div class="space-y-2">
-              <div>
-                <NuxtLink to="/signup" class="hover:text-white">Start Saving</NuxtLink>
-              </div>
-              <div>
-                <NuxtLink to="/login" class="hover:text-white">Login</NuxtLink>
-              </div>
-              <div>
-                <NuxtLink to="/contact" class="hover:text-white">Contact</NuxtLink>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="border-t border-emerald-700 mt-8 pt-8 text-center">
-          <p>&copy; {{ new Date().getFullYear() }} TraceBooks. All rights reserved.</p>
-        </div>
-      </div>
+    <footer class="bg-gray-100 py-8 text-center text-gray-500">
+      <p>&copy; 2025 Auralis. All rights reserved.</p>
+      <p class="mt-2 text-sm">Built with ❤️ for the age of intelligent interfaces.</p>
     </footer>
   </div>
 </template>
 
-<script>
-export default {
-  name: 'IndexPage',
-  layout: 'auth',
-  data() {
-    return {
-    }
+<style scoped>
+html {
+  scroll-behavior: smooth;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
+.animate-fade-in {
+  animation: fade-in 1s ease-out both;
+}
+.delay-100 {
+  animation-delay: 0.1s;
+}
+.delay-200 {
+  animation-delay: 0.2s;
+}
+.delay-300 {
+  animation-delay: 0.3s;
+}
+.delay-400 {
+  animation-delay: 0.4s;
+}
+</style>
+
+<script setup>
+// No script logic needed for static landing page
 </script>

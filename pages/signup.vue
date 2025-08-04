@@ -1,34 +1,34 @@
 <template>
-  <div class="min-h-screen bg-emerald-50 flex items-center justify-center p-4">
+  <div class="min-h-screen bg-indigo-50 flex items-center justify-center p-4">
     <div class="max-w-md w-full bg-white rounded-2xl shadow-xl p-6 sm:p-8">
-      <!-- Logo/Icon placeholder -->
-      <div class="w-16 h-16 mx-auto mb-4 bg-emerald-500 rounded-full flex items-center justify-center">
-        <img src="/trace_books_logo.png" alt="Zoho Trace Logo" class="w-10 h-10 object-contain" />
+      <!-- Logo/Icon -->
+      <div class="w-16 h-16 mx-auto mb-4 bg-indigo-500 rounded-full flex items-center justify-center">
+        <img src="/auralis_logo.png" alt="Auralis Logo" class="w-10 h-10 object-contain" />
       </div>
-      
-      <h1 class="text-2xl sm:text-3xl font-bold text-center mb-6 text-emerald-800">
-        TraceBooks
+
+      <h1 class="text-2xl sm:text-3xl font-bold text-center mb-6 text-indigo-800">
+        Auralis
       </h1>
-      
-      <p class="text-emerald-600 text-center mb-8">
-        Sign up to connect your Zoho Books and PayTrace accounts!
+
+      <p class="text-indigo-600 text-center mb-8">
+        Sign up to connect your AI voice agent experience!
       </p>
-      
+
       <form @submit.prevent="register" class="space-y-6">
         <div>
-          <label class="block text-sm font-medium text-emerald-700 mb-1">
+          <label class="block text-sm font-medium text-indigo-700 mb-1">
             Username <span class="text-red-500">*</span>
           </label>
           <input 
             v-model="form.username"
             type="text"
             required
-            class="w-full px-4 py-3 rounded-lg border border-emerald-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all text-emerald-800 bg-emerald-50"
+            class="w-full px-4 py-3 rounded-lg border border-indigo-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all text-indigo-800 bg-indigo-50"
             placeholder="Enter your username"
           />
         </div>
         <div>
-          <label class="block text-sm font-medium text-emerald-700 mb-1">
+          <label class="block text-sm font-medium text-indigo-700 mb-1">
             Password <span class="text-red-500">*</span>
           </label>
           <div class="relative">
@@ -37,13 +37,13 @@
               :type="showPassword ? 'text' : 'password'"
               required
               minlength="6"
-              class="w-full px-4 py-3 rounded-lg border border-emerald-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all text-emerald-800 bg-emerald-50"
+              class="w-full px-4 py-3 rounded-lg border border-indigo-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all text-indigo-800 bg-indigo-50"
               placeholder="Enter your password"
             />
             <button
               type="button"
               @click="showPassword = !showPassword"
-              class="absolute right-3 top-1/2 transform -translate-y-1/2 text-emerald-600 hover:text-emerald-800"
+              class="absolute right-3 top-1/2 transform -translate-y-1/2 text-indigo-600 hover:text-indigo-800"
               tabindex="-1"
             >
               {{ showPassword ? '🙈' : '👁️' }}
@@ -52,7 +52,7 @@
           <p v-if="passwordError" class="text-red-500 text-sm mt-1">{{ passwordError }}</p>
         </div>
         <div>
-          <label class="block text-sm font-medium text-emerald-700 mb-1">
+          <label class="block text-sm font-medium text-indigo-700 mb-1">
             Confirm Password <span class="text-red-500">*</span>
           </label>
           <div class="relative">
@@ -60,13 +60,13 @@
               v-model="form.confirmPassword"
               :type="showPassword ? 'text' : 'password'"
               required
-              class="w-full px-4 py-3 rounded-lg border border-emerald-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all text-emerald-800 bg-emerald-50"
+              class="w-full px-4 py-3 rounded-lg border border-indigo-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all text-indigo-800 bg-indigo-50"
               placeholder="Confirm your password"
             />
             <button
               type="button"
               @click="showPassword = !showPassword"
-              class="absolute right-3 top-1/2 transform -translate-y-1/2 text-emerald-600 hover:text-emerald-800"
+              class="absolute right-3 top-1/2 transform -translate-y-1/2 text-indigo-600 hover:text-indigo-800"
               tabindex="-1"
             >
               {{ showPassword ? '🙈' : '👁️' }}
@@ -76,39 +76,39 @@
         </div>
         <div class="flex space-x-2">
           <div class="w-1/2">
-            <label class="block text-sm font-medium text-emerald-700 mb-1">
+            <label class="block text-sm font-medium text-indigo-700 mb-1">
               First Name <span class="text-red-500">*</span>
             </label>
             <input 
               v-model="form.first_name"
               type="text"
               required
-              class="w-full px-4 py-3 rounded-lg border border-emerald-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all text-emerald-800 bg-emerald-50"
+              class="w-full px-4 py-3 rounded-lg border border-indigo-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all text-indigo-800 bg-indigo-50"
               placeholder="First name"
             />
           </div>
           <div class="w-1/2">
-            <label class="block text-sm font-medium text-emerald-700 mb-1">
+            <label class="block text-sm font-medium text-indigo-700 mb-1">
               Last Name <span class="text-red-500">*</span>
             </label>
             <input 
               v-model="form.last_name"
               type="text"
               required
-              class="w-full px-4 py-3 rounded-lg border border-emerald-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all text-emerald-800 bg-emerald-50"
+              class="w-full px-4 py-3 rounded-lg border border-indigo-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all text-indigo-800 bg-indigo-50"
               placeholder="Last name"
             />
           </div>
         </div>
         <div>
-          <label class="block text-sm font-medium text-emerald-700 mb-1">
+          <label class="block text-sm font-medium text-indigo-700 mb-1">
             Email <span class="text-red-500">*</span>
           </label>
           <input 
             v-model="form.email"
             type="email"
             required
-            class="w-full px-4 py-3 rounded-lg border border-emerald-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all text-emerald-800 bg-emerald-50"
+            class="w-full px-4 py-3 rounded-lg border border-indigo-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all text-indigo-800 bg-indigo-50"
             placeholder="your@email.com"
           />
         </div>
@@ -116,9 +116,9 @@
         <button 
           type="submit"
           :disabled="isLoading || !isValidForm"
-          class="w-full bg-emerald-600 text-white rounded-lg py-3 px-4 font-medium hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+          class="w-full bg-indigo-600 text-white rounded-lg py-3 px-4 font-medium hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
         >
-           <span v-if="isLoading">
+          <span v-if="isLoading">
             <span class="loader mr-2"></span>
             Signing up...
           </span>
@@ -132,6 +132,7 @@
     </div>
   </div>
 </template>
+
 
 <script>
 export default {

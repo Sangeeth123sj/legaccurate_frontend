@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-emerald-50">
+  <div class="min-h-screen bg-gray-50">
     <nav class="bg-white shadow-md">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
@@ -7,27 +7,27 @@
           <div class="flex items-center">
             <NuxtLink to="/" class="flex items-center space-x-2">
               <span class="text-2xl">🥙</span>
-              <span class="font-bold text-emerald-800">Shawarma Rewards</span>
+              <span class="font-bold text-indigo-700">Shawarma Rewards</span>
             </NuxtLink>
           </div>
 
           <!-- Desktop Navigation -->
           <div class="hidden md:flex items-center space-x-4">
-            <NuxtLink 
+            <!-- <NuxtLink 
               to="/contact" 
-              class="text-emerald-600 hover:text-emerald-800 px-3 py-2 rounded-md text-sm font-medium"
+              class="text-indigo-600 hover:text-indigo-800 px-3 py-2 rounded-md text-sm font-medium"
             >
               Contact
-            </NuxtLink>
+            </NuxtLink> -->
             <NuxtLink 
               to="/login" 
-              class="text-emerald-600 hover:text-emerald-800 px-3 py-2 rounded-md text-sm font-medium"
+              class="text-indigo-600 hover:text-indigo-800 px-3 py-2 rounded-md text-sm font-medium"
             >
               Login
             </NuxtLink>
             <NuxtLink 
               to="/signup" 
-              class="bg-emerald-600 text-white hover:bg-emerald-700 px-3 py-2 rounded-md text-sm font-medium"
+              class="bg-indigo-600 text-white hover:bg-indigo-700 px-3 py-2 rounded-md text-sm font-medium"
             >
               Sign Up
             </NuxtLink>
@@ -37,7 +37,7 @@
           <div class="flex items-center md:hidden">
             <button 
               @click="isMobileMenuOpen = !isMobileMenuOpen"
-              class="text-emerald-600 hover:text-emerald-800 p-2"
+              class="text-indigo-600 hover:text-indigo-800 p-2"
               aria-label="Main menu"
             >
               <!-- Hamburger icon -->
@@ -78,26 +78,26 @@
       <!-- Mobile menu -->
       <div 
         v-show="isMobileMenuOpen" 
-        class="md:hidden bg-white border-t border-emerald-100"
+        class="md:hidden bg-white border-t border-indigo-100"
       >
         <div class="px-2 pt-2 pb-3 space-y-1">
-          <NuxtLink 
+          <!-- <NuxtLink 
             to="/contact" 
-            class="block text-emerald-600 hover:text-emerald-800 px-3 py-2 rounded-md text-base font-medium"
+            class="block text-indigo-600 hover:text-indigo-800 px-3 py-2 rounded-md text-base font-medium"
             @click="isMobileMenuOpen = false"
           >
             Contact
-          </NuxtLink>
+          </NuxtLink> -->
           <NuxtLink 
             to="/login" 
-            class="block text-emerald-600 hover:text-emerald-800 px-3 py-2 rounded-md text-base font-medium"
+            class="block text-indigo-600 hover:text-indigo-800 px-3 py-2 rounded-md text-base font-medium"
             @click="isMobileMenuOpen = false"
           >
             Login
           </NuxtLink>
           <NuxtLink 
             to="/signup" 
-            class="block text-emerald-600 hover:bg-emerald-50 px-3 py-2 rounded-md text-base font-medium"
+            class="block text-white bg-indigo-600 hover:bg-indigo-700 px-3 py-2 rounded-md text-base font-medium"
             @click="isMobileMenuOpen = false"
           >
             Sign Up
@@ -122,4 +122,4 @@ export default {
     }
   }
 }
-</script> 
+</script>
