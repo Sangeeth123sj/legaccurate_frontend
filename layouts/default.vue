@@ -189,7 +189,7 @@ export default {
     async handleLogout() {
       this.isLoggingOut = true;
       try {
-        const response = await this.$api.post('/auth/logout', {}, {
+        const response = await this.$api.post('api/auth/logout', {}, {
           headers: {
             'Accept': 'application/json',
             'Content-Type': 'application/json'
