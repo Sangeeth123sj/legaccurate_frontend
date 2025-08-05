@@ -172,7 +172,7 @@ export default {
       this.error = null;
       this.noCallData = false;
       try {
-        const response = await this.$api.get('/core/retell/list-calls');
+        const response = await this.$api.get('api/core/retell/list-calls');
         if (
           Array.isArray(response.data) &&
           response.data.length === 1 &&
