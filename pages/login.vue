@@ -112,7 +112,7 @@ export default {
       this.isLoading = true
       this.errorMessage = ''
       try {
-        const response = await this.$api.post('/auth/login', {
+        const response = await this.$api.post('api/auth/login', {
           username_or_email: this.form.username_or_email,
           password: this.form.password
         }, {

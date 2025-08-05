@@ -9,7 +9,7 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      apiBaseUrl: process.env.API_BASE_URL || 'https://auralis.everifyme.com/api'
+      apiBaseUrl: process.env.VITE_APP_API_BASE_URL || 'https://auralis.everifyme.com'
     }
   },
 
