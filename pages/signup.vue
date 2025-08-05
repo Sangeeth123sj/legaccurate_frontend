@@ -217,7 +217,7 @@ export default {
       this.isLoading = true;
       this.errorMessage = '';
       try {
-        const response = await this.$api.post('/auth/register', {
+        const response = await this.$api.post('api/auth/register', {
           username: this.form.username,
           password: this.form.password,
           first_name: this.form.first_name,
