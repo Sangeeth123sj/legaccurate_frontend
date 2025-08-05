@@ -5,8 +5,8 @@
         <div class="flex justify-between h-16">
           <!-- Logo/Brand -->
           <div class="flex items-center">
-            <NuxtLink to="/" class="flex items-center space-x-2">
-              <span class="font-bold text-indigo-700">Auralis</span>
+            <NuxtLink to="/" class="flex items-center">
+              <img src="https://e-verify.nyc3.cdn.digitaloceanspaces.com/auralis/auralis_logo_transparent.png" alt="Auralis Logo" class="w-16 h-16 object-contain" />
             </NuxtLink>
           </div>
 
@@ -16,9 +16,11 @@
               <button class="border border-indigo-200 bg-indigo-50 text-indigo-900 px-5 py-2 rounded-lg font-medium hover:bg-indigo-100 transition-all mr-2">
                 Connect Zoho
               </button>
+              <!--
               <button class="border border-indigo-200 bg-indigo-50 text-indigo-900 px-5 py-2 rounded-lg font-medium hover:bg-indigo-100 transition-all">
                 Connect PayTrace
               </button>
+              -->
             </template>
             <NuxtLink 
               v-if="!auth.isAuthenticated"

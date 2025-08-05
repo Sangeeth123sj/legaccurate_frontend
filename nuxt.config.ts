@@ -9,7 +9,7 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      apiBaseUrl: process.env.API_BASE_URL || 'https://api.tracebooks.io'
+      apiBaseUrl: process.env.API_BASE_URL || 'https://auralis.everifyme.com/api'
     }
   },
 
