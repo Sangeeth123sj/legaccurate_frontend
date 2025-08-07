@@ -37,7 +37,7 @@
               v-model="form.password"
               :type="showPassword ? 'text' : 'password'"
               required
-              minlength="6"
+              minlength="1"
               class="w-full px-4 py-3 rounded-lg border border-indigo-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all text-indigo-800 bg-indigo-50"
               placeholder="Enter your password"
             />
@@ -102,7 +102,7 @@ export default {
       return this.form.username_or_email.trim().length > 0
     },
     isValidForm() {
-      return this.isValidUsernameOrEmail && this.form.password.trim().length >= 6
+      return this.isValidUsernameOrEmail && this.form.password.trim().length >= 1
     },
   },
 

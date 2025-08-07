@@ -2,21 +2,90 @@
   <div class="min-h-screen bg-gray-50 flex items-center justify-center p-4">
     <div class="w-full max-w-7xl">
       <!-- Dashboard Cards -->
-      <div class="bg-white rounded-2xl shadow-xl p-8 mb-8">
-        <div class="flex items-center justify-center mb-6">
-          <h2 class="text-2xl sm:text-3xl font-bold text-indigo-800">Dashboard</h2>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <div class="bg-indigo-50 rounded-xl p-6 flex flex-col items-center shadow-sm">
-            <span class="text-indigo-700 font-medium mb-2">Total Transactions</span>
-            <span class="text-4xl font-bold text-indigo-800">{{ totalTransactions }}</span>
-          </div>
-          <div class="bg-indigo-50 rounded-xl p-6 flex flex-col items-center shadow-sm">
-            <span class="text-indigo-700 font-medium mb-2">Pending Amount</span>
-            <span class="text-4xl font-bold text-indigo-800">${{ pendingAmount.toLocaleString(undefined, {minimumFractionDigits: 2}) }}</span>
-          </div>
-        </div>
-      </div>
+<!-- Dashboard Cards -->
+<div class="bg-white rounded-2xl shadow-xl p-8 mb-8">
+  <!-- Top Bar: Title + Action Buttons -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6">
+    <h2 class="text-2xl sm:text-3xl font-bold text-indigo-800">Dashboard</h2>
+    <div class="mt-4 sm:mt-0 flex gap-4">
+      <button
+        class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm sm:text-base font-medium px-5 py-2 rounded-lg shadow transition-all">
+        Manage Contacts
+      </button>
+      <button
+        class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm sm:text-base font-medium px-5 py-2 rounded-lg shadow transition-all">
+        Manage Agents
+      </button>
+    </div>
+  </div>
+
+<!-- Metrics -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+
+  <!-- Total Calls -->
+  <div class="bg-indigo-50 rounded-xl p-6 flex flex-col items-center shadow-sm">
+    <span class="text-indigo-700 font-medium mb-2">Total Calls</span>
+    <span class="text-4xl font-bold text-indigo-800">{{ totalCalls }}</span>
+  </div>
+
+  <!-- Routed Call Success Rate -->
+  <div class="bg-indigo-50 rounded-xl p-6 flex flex-col items-center shadow-sm">
+    <span class="text-indigo-700 font-medium mb-2">Routed Call Success Rate</span>
+    <span class="text-4xl font-bold text-indigo-800">{{ routedSuccessRate }}%</span>
+  </div>
+
+  <!-- Successful Transfers -->
+  <div class="bg-indigo-50 rounded-xl p-6 flex flex-col items-center shadow-sm">
+    <span class="text-indigo-700 font-medium mb-2">Successful Transfers</span>
+    <span class="text-4xl font-bold text-indigo-800">{{ successfulTransfers }}</span>
+  </div>
+
+  <!-- Overall Satisfaction -->
+  <div class="bg-indigo-50 rounded-xl p-6 flex flex-col items-center shadow-sm">
+    <span class="text-indigo-700 font-medium mb-2">Overall Satisfaction</span>
+    <span class="text-4xl font-bold text-indigo-800">{{ overallSatisfaction }}/5</span>
+  </div>
+
+  <!-- Average Call Duration -->
+  <div class="bg-indigo-50 rounded-xl p-6 flex flex-col items-center shadow-sm">
+    <span class="text-indigo-700 font-medium mb-2">Avg. Call Duration</span>
+    <span class="text-4xl font-bold text-indigo-800">{{ avgCallDuration }}</span>
+  </div>
+
+  <!-- Out-of-Business-Hours Calls -->
+  <div class="bg-indigo-50 rounded-xl p-6 flex flex-col items-center shadow-sm">
+    <span class="text-indigo-700 font-medium mb-2">Out-of-Hours Calls</span>
+    <span class="text-4xl font-bold text-indigo-800">{{ outOfHoursCalls }}</span>
+  </div>
+
+  <!-- Business Hours (Editable) -->
+  <div class="bg-indigo-50 rounded-xl p-6 shadow-sm relative w-full">
+    <div class="flex items-center justify-between mb-2 w-full">
+      <span class="text-indigo-700 font-medium">Business Hours</span>
+      <button @click="openEditHoursModal" title="Edit Hours">
+        ✏️
+      </button>
+    </div>
+    <div class="text-2xl font-bold text-indigo-800 text-center">
+      {{ businessHoursStart }}:00 – {{ businessHoursEnd }}:00
+    </div>
+  </div>
+
+  <!-- Most Routed Contact -->
+  <div class="bg-indigo-50 rounded-xl p-6 shadow-sm">
+    <span class="text-indigo-700 font-medium mb-2 block text-center">Most Routed Contact</span>
+    <ul class="text-indigo-800 font-medium space-y-1">
+      <li><strong>Name:</strong> {{ mostRoutedContact.name }}</li>
+      <li><strong>Department:</strong> {{ mostRoutedContact.department }}</li>
+      <li><strong>Extension:</strong> {{ mostRoutedContact.extension }}</li>
+    </ul>
+  </div>
+
+</div>
+
+
+
+</div>
 
       <!-- Call Listing Table -->
       <div class="bg-white rounded-2xl shadow-xl p-8">
@@ -56,7 +125,7 @@
                 </td>
                 <td class="py-4 px-3 text-center align-top">
                   <div class="text-sm text-gray-900">
-                    {{ call.duration }}
+                    {{ call.duration }} seconds
                   </div>
                 </td>
                 <td class="py-4 px-3 text-center align-top">
@@ -105,6 +174,24 @@ export default {
   name: 'DashboardPage',
   data() {
     return {
+      // Core metrics
+      successfulTransfers: 120,
+      totalCalls: 500,
+      routedSuccessRate: 85,
+      avgCallDuration: '3:45',
+      overallSatisfaction: 4.5,
+
+      // New metrics
+      outOfHoursCalls: 37,
+      businessHoursStart: 9,
+      businessHoursEnd: 18,
+      mostRoutedContact: {
+        name: 'Sarah Patel',
+        department: 'Customer Support',
+        extension: '3021'
+      },
+
+      // Example transactions (can be reused in other components)
       transactions: [
         {
           id: 1,
@@ -131,12 +218,15 @@ export default {
           sync: 'Not Synced',
         },
       ],
+
+      // Call-related states
       calls: [],
       isLoading: false,
       error: null,
       noCallData: false,
     };
   },
+
   computed: {
     totalTransactions() {
       return this.transactions.length;
@@ -202,3 +292,17 @@ export default {
   },
 };
 </script>
+
+
+
+<style scoped>
+
+.info-icon {
+  font-size: 1rem;
+  cursor: pointer;
+  color: #666;
+}
+.info-icon:hover {
+  color: #f26b21;
+}
+</style>
