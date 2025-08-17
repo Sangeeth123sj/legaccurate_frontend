@@ -1,72 +1,62 @@
 <template>
-  <div class="bg-gray-50 text-gray-800 font-sans">
-    <!-- Header Bar -->
-    <header class="bg-white shadow-md sticky top-0 z-50">
-      <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
-        <span class="text-2xl font-bold text-indigo-600">Auralis</span>
-        <nav class="space-x-6">
-          <a href="#hero" class="text-gray-600 hover:text-indigo-500 font-medium transition duration-300">Home</a>
-          <a href="#features" class="text-gray-600 hover:text-indigo-500 font-medium transition duration-300">Features</a>
-          <a href="#about" class="text-gray-600 hover:text-indigo-500 font-medium transition duration-300">About</a>
-        </nav>
-      </div>
-    </header>
+  <div class="bg-white text-gray-800 font-sans min-h-screen flex flex-col">
 
-    <!-- Hero -->
-    <section id="hero" class="min-h-screen flex flex-col justify-center items-center text-center px-4 bg-white animate-fade-in">
-      <h1 class="text-5xl font-bold mb-4 text-indigo-600">Auralis</h1>
-      <p class="text-xl mb-6 max-w-xl delay-100">
-        The intelligent AI agent that speaks, listens, and acts — in real time.
-      </p>
-      <a
-        href="tel:+16203902453"
-        class="bg-gradient-to-r from-indigo-500 to-purple-500 text-white px-6 py-3 rounded-full text-lg shadow-lg hover:scale-105 transition-transform duration-300"
-      >
-        📞 Call the AI Agent: +1 (620) 390-2453
-      </a>
-      <p class="mt-4 text-gray-500 text-sm delay-200">Try our voice bot live with a single call.</p>
-    </section>
-
-    <!-- Features -->
-    <section id="features" class="bg-gray-100 py-20 px-6 animate-fade-in delay-300">
-      <div class="max-w-6xl mx-auto text-center">
-        <h2 class="text-3xl font-semibold mb-12 text-teal-600">What Auralis Can Do</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-          <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition duration-300 ease-in-out">
-            <h3 class="text-xl font-bold mb-2 text-purple-600">Speak & Listen</h3>
-            <p>Natural voice conversations with barge-in support and human-like response speed.</p>
-          </div>
-          <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition duration-300 ease-in-out">
-            <h3 class="text-xl font-bold mb-2 text-purple-600">Understand & Act</h3>
-            <p>Use your own logic or integrations to power custom actions based on voice input.</p>
-          </div>
-          <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition duration-300 ease-in-out">
-            <h3 class="text-xl font-bold mb-2 text-purple-600">Expand Easily</h3>
-            <p>Coming soon: AI video avatars, smart workflows, and chatbot flows in one platform.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About -->
-    <section id="about" class="py-20 px-6 bg-white animate-fade-in delay-400">
-      <div class="max-w-3xl mx-auto text-center">
-        <h2 class="text-2xl font-semibold mb-4 text-indigo-500">Why Auralis?</h2>
-        <p class="text-lg text-gray-700">
-          The name <span class="text-indigo-700 font-bold">Auralis</span> stems from "Aura" — the essence of presence,
-          and "Neural" — the intelligence behind it. We bring together voice, cognition, and automation to help your
-          business connect with people in truly human ways.
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl mx-auto p-8 w-full">
+      <!-- Hero Section -->
+      <section class="text-center py-16">
+        <h2 class="text-4xl font-bold mb-4">Manage Your Legal Practice with Ease</h2>
+        <p class="text-lg text-gray-600 mb-8">
+          Organize cases, add documents, track court numbers, and collaborate securely — all in one place built for advocates in India.
         </p>
-      </div>
-    </section>
+        <div class="flex justify-center gap-4">
+          <a href="#" class="px-6 py-3 bg-indigo-600 text-white rounded-lg shadow hover:bg-blue-700 transition">
+            Get Started
+          </a>
+          <a href="/case_file_editor" class="px-6 py-3 bg-green-600 text-white rounded-lg shadow hover:bg-green-700 transition">
+            Create Case File
+          </a>
+        </div>
+      </section>
 
-    <!-- Footer -->
-    <footer class="bg-gray-100 py-8 text-center text-gray-500">
-      <p>&copy; 2025 Auralis. All rights reserved.</p>
-      <p class="mt-2 text-sm">Built with ❤️ for the age of intelligent interfaces.</p>
-    </footer>
+      <!-- Features Section -->
+      <section id="features" class="grid md:grid-cols-3 gap-12 py-16 border-t">
+        <div>
+          <h3 class="text-xl font-semibold mb-2">Case Management</h3>
+          <p class="text-gray-600">
+            Create case files, later add court registration numbers, and maintain everything in an intuitive dashboard.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-xl font-semibold mb-2">Smart Editor</h3>
+          <p class="text-gray-600">
+            Use a modern text editor with bold, lists, and headings to draft petitions, notes, and legal documents neatly.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-xl font-semibold mb-2">Search Everything</h3>
+          <p class="text-gray-600">
+            Quickly find cases, documents, or notes using powerful search tailored for legal practice workflows.
+          </p>
+        </div>
+      </section>
+
+      <!-- Security Section -->
+      <section id="security" class="py-16 border-t">
+        <h3 class="text-2xl font-semibold mb-4">Security You Can Trust</h3>
+        <p class="text-gray-600 max-w-2xl">
+          Your data is protected with enterprise-grade standards — AES-256 encryption, TLS 1.3 for data in transit, and compliance-ready infrastructure designed for Indian advocates and firms.
+        </p>
+      </section>
+    </main>
+
   </div>
 </template>
+
+
+<script setup>
+// No script logic needed for this static landing page
+</script>
 
 <style scoped>
 html {
@@ -98,7 +88,3 @@ html {
   animation-delay: 0.4s;
 }
 </style>
-
-<script setup>
-// No script logic needed for static landing page
-</script>
