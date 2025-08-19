@@ -1,5 +1,50 @@
 <template>
   <div class="container mx-auto max-w-5xl p-6">
+
+  <!-- Floating Toolbar -->
+  <div
+    v-if="editor"
+    ref="floatingToolbar"
+    class="floating-toolbar"
+    v-show="showFloatingToolbar"
+  >
+    <button
+      class="editor-button"
+      type="button"
+      :class="{ 'is-active': editor.isActive('bold') }"
+      @click="runAndClose(() => editor.chain().focus().toggleBold().run())"
+      title="Bold"
+    >
+      <img src="/static/bold-solid.svg" alt="" class="editor_img" />
+    </button>
+
+    <button
+      class="editor-button"
+      type="button"
+      :class="{ 'is-active': editor.isActive('italic') }"
+      @click="runAndClose(() => editor.chain().focus().toggleItalic().run())"
+      title="Italic"
+    >
+      <img src="/static/italic-solid.svg" alt="" class="editor_img" />
+    </button>
+    
+    <button
+          class="editor-button"
+          type="button"
+          :class="{ 'is-active': editor.isActive('strike') }"
+          @click="runAndClose(() => editor.chain().focus().toggleStrike().run())"
+          title="Strikethrough"
+        >
+          <img
+            src="\static\strikethrough-solid.svg"
+            alt=""
+            class="editor_img"
+          />
+    </button>
+
+  </div>
+
+
     <!-- Toolbar -->
     <div v-if="editor" class="editor-box border rounded-lg bg-white">
       <div class="flex flex-wrap items-center gap-1 p-2 border-b bg-gray-50">
@@ -172,9 +217,136 @@ export default {
       blogImage: null,
       blogTitle: "",
       blogContent: "",
+      showFloatingToolbar: false,
+      _eventsBound: false,
+      _onMove: null,
+      _onKey: null,
+      _onCtx: null,
+      _onDocClick: null,
+
     };
   },
   methods: {
+    closeToolbar() {
+      this.showFloatingToolbar = false
+    },
+    runAndClose(fn, { stayOpen = false } = {}) {
+      try {
+        fn && fn()
+      } finally {
+        if (!stayOpen) {
+          this.closeToolbar()
+        }
+      }
+    },
+  
+
+
+    bindEditorDOMEvents() {
+      if (this._eventsBound || !this.editor?.view?.dom) return;
+      const el = this.editor.view.dom;
+
+      // this._onMove = () => {
+      //   clearTimeout(this.hoverTimeout);
+      //   this.hoverTimeout = setTimeout(() => { this.showFloatingToolbar = true; }, 1000);
+      // };
+
+      this._onKey = () => {
+        this.showFloatingToolbar = false;
+        clearTimeout(this.hoverTimeout);
+      };
+
+      // Right-click toggles and positions the toolbar
+      this._onCtx = (e) => {
+        e.preventDefault();
+        this.showFloatingToolbar = !this.showFloatingToolbar;
+
+        if (this.showFloatingToolbar) {
+          const t = this.$refs.floatingToolbar;
+          if (t) {
+            t.style.top = `${e.clientY + 5}px`;
+            t.style.left = `${e.clientX + 5}px`;
+          }
+        }
+      };
+
+      // Attach editor DOM listeners
+      el.addEventListener('mousemove', this._onMove, { passive: true });
+      el.addEventListener('keydown', this._onKey);
+      el.addEventListener('contextmenu', this._onCtx);
+
+      // Click-outside to close (capture=true improves reliability)
+      this._onDocClick = (e) => {
+        const toolbar = this.$refs.floatingToolbar;
+        const editorEl = this.editor?.view?.dom;
+        if (
+          toolbar &&
+          !toolbar.contains(e.target) &&
+          editorEl &&
+          !editorEl.contains(e.target)
+        ) {
+          this.showFloatingToolbar = false;
+        }
+      };
+      document.addEventListener('click', this._onDocClick, true);
+
+      this._eventsBound = true;
+    },
+
+
+
+  //   bindEditorDOMEvents() {
+  //   if (this._eventsBound || !this.editor?.view?.dom) return;
+  //   const el = this.editor.view.dom;
+
+  //   this._onMove = () => {
+  //     clearTimeout(this.hoverTimeout);
+  //     this.hoverTimeout = setTimeout(() => { this.showFloatingToolbar = true; }, 1000);
+  //   };
+  //   this._onKey  = () => { this.showFloatingToolbar = false; clearTimeout(this.hoverTimeout); };
+  //   this._onCtx = (e) => {
+  //     e.preventDefault();
+  //     // toggle
+  //     this.showFloatingToolbar = !this.showFloatingToolbar;
+
+  //     if (this.showFloatingToolbar) {
+  //       const t = this.$refs.floatingToolbar;
+  //       if (t) {
+  //         t.style.top = `${e.clientY + 5}px`;
+  //         t.style.left = `${e.clientX + 5}px`;
+  //       }
+  //     }
+  //   };
+
+  //   el.addEventListener('mousemove', this._onMove, { passive: true });
+  //   el.addEventListener('keydown', this._onKey);
+  //   el.addEventListener('contextmenu', this._onCtx);
+
+  //   this._eventsBound = true;
+  // },
+
+
+
+
+  // this.onDocClick = (e) => {
+  //   const toolbar = this.$refs.floatingToolbar;
+  //   const editorEl = this.editor?.view?.dom;
+
+  //   // If click is outside BOTH the toolbar and the editor, hide it
+  //   if (
+  //     toolbar &&
+  //     !toolbar.contains(e.target) &&
+  //     editorEl &&
+  //     !editorEl.contains(e.target)
+  //   ) {
+  //     this.showFloatingToolbar = false;
+  //   }
+  // };
+
+  // document.addEventListener('click', this._onDocClick, { capture: true });
+
+
+
       setHeading(level) {
     if (!this.editor) return
     this.editor.chain().focus().toggleHeading({ level }).run()
@@ -184,7 +356,6 @@ export default {
   },
 
   // keep your existing methods:
-  async handleImageUpload(event) { /* ... */ },
 
     addImage(event) {
       event.preventDefault();
@@ -257,7 +428,7 @@ export default {
         !this.editor.getHTML() ||
         this.editor.getHTML() === "Add content here.."
       ) {
-        alert("Please fill in the blog title and content before saving.");
+        alert("Please fill in the Case title and content before saving.");
         return;
       }
 
@@ -317,6 +488,32 @@ export default {
   },
 
   mounted() {
+
+    // const editorContent = this.$el.querySelector(".editor-content")
+
+    // editorContent.addEventListener("mousemove", () => {
+    //   clearTimeout(this.hoverTimeout)
+    //   this.hoverTimeout = setTimeout(() => {
+    //     this.showFloatingToolbar = true
+    //   }, 1000) // 1 second idle
+    // })
+
+    // editorContent.addEventListener("keydown", () => {
+    //   this.showFloatingToolbar = false
+    //   clearTimeout(this.hoverTimeout)
+    // })
+
+    // editorContent.addEventListener("contextmenu", (e) => {
+    //   e.preventDefault()
+    //   this.showFloatingToolbar = true
+    //   const toolbar = this.$refs.floatingToolbar
+    //   if (toolbar) {
+    //     toolbar.style.top = `${e.clientY + 5}px`
+    //     toolbar.style.left = `${e.clientX + 5}px`
+    //   }
+    // })
+
+      
     this.blogId = this.$route.query.blog_id;
     if (this.blogId) {
       axios
@@ -340,6 +537,8 @@ export default {
             content: this.editorContent,
           });
         })
+
+        
         .catch((error) => {
           console.error("Error fetching blog content:", error);
         });
@@ -358,11 +557,35 @@ export default {
         ],
         content: "Add content here..",
       });
+
+      // bind floating toolbar events
+      if (typeof window !== 'undefined') {
+        this.$nextTick(() => this.bindEditorDOMEvents());
+      }
+
     }
   },
+  // beforeUnmount() {
+  //   this.editor.destroy();
+  // },
   beforeUnmount() {
-    this.editor.destroy();
-  },
+    try {
+      // if (this.hoverTimeout) clearTimeout(this.hoverTimeout);
+      const el = this.editor?.view?.dom;
+      if (el) {
+        // if (this._onMove) el.removeEventListener('mousemove', this._onMove);
+        if (this._onKey)  el.removeEventListener('keydown', this._onKey);
+        if (this._onCtx)  el.removeEventListener('contextmenu', this._onCtx);
+      }
+      if (this.editor?.destroy) this.editor.destroy();
+    } finally {
+      this._eventsBound = false;
+      this.editor = null;
+      this._onKey = this._onCtx = null;
+
+      // this._onMove = this._onKey = this._onCtx = null;
+    }
+  }
 };
 </script>
 
@@ -512,4 +735,67 @@ input:focus {
   width: 100%; /* Make the input fields full-width */
   box-sizing: border-box; /* Ensure padding doesn't overflow the input */
 }
+
+.floating-toolbar {
+  position: absolute;
+  background: rgba(58, 52, 52, 0.7); /* more transparent */
+  backdrop-filter: blur(12px); /* light blur */
+  border: 1px solid rgba(255, 255, 255, 0.3); /* subtle border */
+  border-radius: 6px; /* slightly tighter radius */
+  padding: 2px 4px; /* less padding for compact look */
+  display: flex;
+  gap: 2px; /* closer icons */
+  z-index: 50;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* softer modern shadow */
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  opacity: 0.95;
+}
+
+.floating-toolbar[style] {
+  opacity: 0.5;
+  transform: scale(1); /* ensure stable size when visible */
+}
+
+.floating-toolbar .editor-button {
+  background: transparent;
+  border: none;
+  padding: 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.floating-toolbar .editor-button:hover {
+  background: rgba(0, 0, 0, 0.05);
+  transform: scale(1.05);
+}
+
+.floating-toolbar .editor_img {
+  width: 16px;
+  height: 16px;
+  filter: brightness(0.6); /* softer, more modern */
+  transition: filter 0.2s ease;
+}
+
+.floating-toolbar .editor-button.is-active .editor_img {
+  filter: brightness(0) saturate(100%) invert(20%) sepia(90%) saturate(700%) hue-rotate(200deg);
+}
+
+
+
+.editor-content .ProseMirror {
+  outline: none;          /* remove focus ring */
+}
+.editor-content .ProseMirror:focus {
+  outline: none;          /* ensure no outline on focus */
+}
+
+.editor-content .ProseMirror {
+  min-height: 240px;      /* ~10 rows initial height */
+  outline: none;          /* optional: remove focus ring */
+  /* optional niceties */
+  padding: 8px 10px;
+  box-sizing: border-box;
+}
+
 </style>
